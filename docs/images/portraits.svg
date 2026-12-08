@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="12">
+  <title>ElvUI unit frames with Portrait FX: a critical hit, a crowd control icon with its countdown and a heal on the portrait; with the portrait as an overlay, fire damage and a defensive on the health bar, a partial block with its icon, and a resist</title>
+  <defs>
+    <!-- A 3D portrait, drawn plain: a dark backdrop with a head and shoulders -->
+    <linearGradient id="portraitBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f4a"/>
+      <stop offset="1" stop-color="#16181d"/>
+    </linearGradient>
+    <g id="bust">
+      <rect width="54" height="54" fill="url(#portraitBg)"/>
+      <circle cx="27" cy="22" r="10" fill="#6b5a4a"/>
+      <path d="M8 54 C10 38 18 33 27 33 C36 33 44 38 46 54 Z" fill="#4a3f36"/>
+    </g>
+    <!-- The plugin's Block icon (Media/src/Block.svg), for a partial block -->
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef3f7"/>
+      <stop offset="0.5" stop-color="#a9b8c6"/>
+      <stop offset="1" stop-color="#55687c"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa2b4"/>
+      <stop offset="1" stop-color="#3e5064"/>
+    </linearGradient>
+    <symbol id="blockIcon" viewBox="0 0 64 64">
+      <path d="M32 4 L56 11 L54 33 C52 46 44 54 32 60 C20 54 12 46 10 33 L8 11 Z" fill="url(#steel)" stroke="#0d0d0d" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M29 9 L35 9 L35 55 C34 56 33 56.5 32 57 C31 56.5 30 56 29 55 Z" fill="url(#band)"/>
+      <path d="M14 15 L30 10.5 L30 20 C24 21 18 24 14.5 28 Z" fill="#ffffff" fill-opacity="0.35"/>
+    </symbol>
+    <!-- Spell icons, drawn plain: Polymorph and Divine Shield -->
+    <linearGradient id="poly" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d27cf0"/>
+      <stop offset="1" stop-color="#4b2a7a"/>
+    </linearGradient>
+    <radialGradient id="shield" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#fff6c0"/>
+      <stop offset="0.6" stop-color="#e8b840"/>
+      <stop offset="1" stop-color="#7a5410"/>
+    </radialGradient>
+    <clipPath id="ccClip"><rect width="34" height="34"/></clipPath>
+    <style>
+      .frame { fill: #0d0d0d; stroke: #000000; stroke-width: 1; }
+      .health { fill: #4f4f4f; }
+      .healthBg { fill: #262626; }
+      .mana { fill: #0080ff; }
+      .rage { fill: #e62e2e; }
+      .powerBg { fill: #101a26; }
+      .name { fill: #ffffff; font-size: 11px; paint-order: stroke; stroke: #000000; stroke-width: 2.5; }
+      .hp { fill: #ffffff; font-size: 11px; text-anchor: end; paint-order: stroke; stroke: #000000; stroke-width: 2.5; }
+      .fx { font-weight: bold; text-anchor: middle; paint-order: stroke; stroke: #000000; stroke-width: 3; }
+      .col { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
+      .label { fill: #8a8fa3; font-size: 11px; }
+      .icon { stroke: #000000; stroke-width: 1; }
+      .count { fill: #ffffff; font-size: 15px; font-weight: bold; text-anchor: middle; paint-order: stroke; stroke: #000000; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="880" height="400" rx="12" fill="#1b1d26"/>
+
+  <text class="col" x="20" y="36">Portrait beside the bars: both on the portrait</text>
+
+  <!-- Each frame beside: 270 wide; the portrait 54x54 at the left, the health bar and the power bar beside it -->
+
+  <!-- Player: a critical hit, half again as big -->
+  <g transform="translate(20,56)">
+    <rect class="frame" width="272" height="58"/>
+    <use href="#bust" x="2" y="2"/>
+    <rect class="healthBg" x="60" y="2" width="210" height="38"/>
+    <rect class="health" x="60" y="2" width="150" height="38"/>
+    <rect class="powerBg" x="60" y="43" width="210" height="13"/>
+    <rect class="rage" x="60" y="43" width="96" height="13"/>
+    <text class="name" x="65" y="25">Aldric</text><text class="hp" x="265" y="25">71%</text>
+    <text class="fx" x="29" y="37" font-size="20" fill="#ffffff">684</text>
+  </g>
+  <text class="label" x="20" y="134">Player: a critical hit, bigger</text>
+
+  <!-- Target: Polymorph over the portrait, with the swipe and the seconds left -->
+  <g transform="translate(304,56)">
+    <rect class="frame" width="272" height="58"/>
+    <use href="#bust" x="2" y="2"/>
+    <rect class="healthBg" x="60" y="2" width="210" height="38"/>
+    <rect class="health" x="60" y="2" width="210" height="38"/>
+    <rect class="powerBg" x="60" y="43" width="210" height="13"/>
+    <rect class="mana" x="60" y="43" width="180" height="13"/>
+    <text class="name" x="65" y="25">Defias Pillager</text><text class="hp" x="265" y="25">100%</text>
+    <g transform="translate(12,12)">
+      <rect class="icon" width="34" height="34" fill="url(#poly)"/>
+      <path d="M17 17 L17 -8 A25 25 0 1 1 2.3 37.2 Z" fill="#000000" fill-opacity="0.6" clip-path="url(#ccClip)"/>
+      <text class="count" x="17" y="23">6</text>
+    </g>
+  </g>
+  <text class="label" x="304" y="134">Target: Polymorph, with its countdown</text>
+
+  <!-- Party: a heal in green -->
+  <g transform="translate(588,56)">
+    <rect class="frame" width="272" height="58"/>
+    <use href="#bust" x="2" y="2"/>
+    <rect class="healthBg" x="60" y="2" width="210" height="38"/>
+    <rect class="health" x="60" y="2" width="118" height="38"/>
+    <rect class="powerBg" x="60" y="43" width="210" height="13"/>
+    <rect class="mana" x="60" y="43" width="140" height="13"/>
+    <text class="name" x="65" y="25">Brenna</text><text class="hp" x="265" y="25">56%</text>
+    <text class="fx" x="29" y="35" font-size="14" fill="#00ff00">512</text>
+  </g>
+  <text class="label" x="588" y="134">Party: a heal</text>
+
+  <text class="col" x="20" y="186">Portrait as an overlay, or none: the text on the health bar, the icon at its end</text>
+
+  <!-- Frames without a portrait of their own: 272 wide, the health bar the whole width -->
+
+  <!-- Target: fire damage in Fire's colour, and Divine Shield at the portrait end -->
+  <g transform="translate(20,206)">
+    <rect class="frame" width="272" height="58"/>
+    <rect class="healthBg" x="2" y="2" width="268" height="38"/>
+    <rect class="health" x="2" y="2" width="190" height="38"/>
+    <rect class="powerBg" x="2" y="43" width="268" height="13"/>
+    <rect class="mana" x="2" y="43" width="210" height="13"/>
+    <text class="name" x="46" y="25">Scarlet Monk</text><text class="hp" x="265" y="25">71%</text>
+    <g transform="translate(4,4)">
+      <rect class="icon" width="34" height="34" fill="url(#shield)"/>
+      <text class="count" x="17" y="23">8</text>
+    </g>
+    <text class="fx" x="160" y="27" font-size="14" fill="#ff8000">873</text>
+  </g>
+  <text class="label" x="20" y="284">Fire damage by its school; a defensive</text>
+  <text class="label" x="20" y="300">without crowd control (Divine Shield)</text>
+
+  <!-- Player: a partial block, the number and the plugin's Block icon -->
+  <g transform="translate(304,206)">
+    <rect class="frame" width="272" height="58"/>
+    <rect class="healthBg" x="2" y="2" width="268" height="38"/>
+    <rect class="health" x="2" y="2" width="226" height="38"/>
+    <rect class="powerBg" x="2" y="43" width="268" height="13"/>
+    <rect class="rage" x="2" y="43" width="60" height="13"/>
+    <text class="name" x="7" y="25">Aldric</text><text class="hp" x="265" y="25">84%</text>
+    <text class="fx" x="128" y="27" font-size="14" fill="#ffffff">212</text>
+    <use href="#blockIcon" x="150" y="11" width="18" height="18"/>
+  </g>
+  <text class="label" x="304" y="284">A partial block: the number and its icon</text>
+
+  <!-- Focus: a resist, which keeps its word -->
+  <g transform="translate(588,206)">
+    <rect class="frame" width="272" height="58"/>
+    <rect class="healthBg" x="2" y="2" width="268" height="38"/>
+    <rect class="health" x="2" y="2" width="268" height="38"/>
+    <rect class="powerBg" x="2" y="43" width="268" height="13"/>
+    <rect class="mana" x="2" y="43" width="250" height="13"/>
+    <text class="name" x="7" y="25">Dark Iron Agent</text><text class="hp" x="265" y="25">100%</text>
+    <text class="fx" x="170" y="26" font-size="11" fill="#ffffff">Resist</text>
+  </g>
+  <text class="label" x="588" y="284">Focus: a resist, in words</text>
+
+  <text class="label" x="20" y="344">Damage white, spell damage yellow or by school, heals green, misses and the like as an icon or a word.</text>
+  <text class="label" x="20" y="362">Where each sits is set per frame: on the portrait, the health or power bar, or the whole frame.</text>
+</svg>

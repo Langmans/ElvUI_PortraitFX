@@ -4,6 +4,8 @@ Combat text and a crowd control icon on the portraits of ElvUI's unit frames, fo
 The default unit frames show what happens to a unit on its portrait (damage, heals, misses) and
 Blizzard's own frames can show crowd control there; ElvUI's frames do neither. This plugin adds both.
 
+![ElvUI unit frames with the plugin: a critical hit on the player's portrait, Polymorph with its countdown on the target's, a heal on a party member's; with the portrait as an overlay, fire damage and Divine Shield on the health bar, a partial block with its icon, and a resist.](docs/images/portraits.svg)
+
 ## What it does
 
 - **Combat text** on the portrait of the player, target, focus, pet and party: damage, heals,
