@@ -39,6 +39,8 @@ ElvUI's options (`/ec`) → Plugins → **Portrait FX**:
   colours.
 - **Crowd control:** countdown numbers, interrupts, defensives.
 
+![The options of Portrait FX: Combat text; Crowd control icon; Anchor to; Position; X offset; Y offset; Strata; Level; Send to OAP Debug; Test mode; Font; Size; and more](docs/options.svg)
+
 ## Requirements
 
 - WoW: Forever (interface 16001)
