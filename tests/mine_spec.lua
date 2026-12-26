@@ -87,6 +87,13 @@ describe("only my hits", function()
         assert.is_false(Text(client, "target"):IsShown())
     end)
 
+    it("shows the hit that kills, though a dead unit can't be attacked any more", function()
+        local client = Grouped()
+        client.dead.target = true
+        client:Cast():Combat("target", "WOUND", "CRITICAL", 640, 4)
+        assert.are.equal("640", Text(client, "target"):GetText())
+    end)
+
     it("shows a hit that lands when your swing's should", function()
         local client = Grouped()
         client:Swing():Advance(0.45)

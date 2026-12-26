@@ -86,7 +86,7 @@ through its callback, which can come up to 0.03 seconds after the hit when the c
 the combat log's line (`COMBAT_LOG_MESSAGE`), comes just after it. The library listens to
 `PLAYER_SWING`, the player's casts and those lines only while some frame has it on; it asks the game
 for the lines only while the combat log's filter lets nobody else through. It is embedded through
-`.pkgmeta` (`tag: 2`); `tests/libs.lua` fetches the same tag into `Libs/` for the tests, which load
+`.pkgmeta` (`tag: 3`); `tests/libs.lua` fetches the same tag into `Libs/` for the tests, which load
 it for real.
 
 ElvUI's own flags say where the portrait is: `USE_PORTRAIT` and `USE_PORTRAIT_OVERLAY`. Beside the

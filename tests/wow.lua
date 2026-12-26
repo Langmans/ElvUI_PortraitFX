@@ -196,8 +196,13 @@ function NewClient(opts)
     function IsInGroup()
         return client.inGroup or false
     end
+    -- client.dead[unit]: that unit died, of the last hit too; a dead unit can't be attacked.
+    client.dead = {}
     function UnitCanAttack(_, unit)
-        return not unit:match("^party")
+        return not unit:match("^party") and not client.dead[unit]
+    end
+    function UnitIsDead(unit)
+        return client.dead[unit] or false
     end
     function UnitIsUnit(a, b)
         return a == b
