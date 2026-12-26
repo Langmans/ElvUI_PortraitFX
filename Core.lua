@@ -3,8 +3,11 @@
 -- CrowdControl.lua. How it all fits together: README.md, technical part.
 
 local addon, ns = ... ---@type string, AddonNamespace
-local E, P = ElvUI[1], ElvUI[4]
+local E, P, G = ElvUI[1], ElvUI[4], ElvUI[5]
 local UF = E:GetModule("UnitFrames")
+
+-- ElvUI's global data, shared by all characters: LibOldSchool-1.0's school colours.
+G[addon] = { schools = {} }
 
 ns.NAME = addon
 ns.L = LibStub("AceLocale-3.0"):GetLocale(addon)
@@ -152,6 +155,14 @@ end
 
 function M:Initialize()
     ns.ConnectDebug()
+    -- The school colours every addon with the library shares, or the plugin's own (CombatText.lua).
+    -- Asked for with every hit, so a change needs no repaint. Physical stays the plugin's own.
+    ns.schools = (LibStub("LibOldSchool-1.0") --[[@as LibOldSchool]]):New({
+        saved = function()
+            return E.global[addon].schools
+        end,
+        magic = true,
+    })
     ns.ApplyMine()
     LibStub("LibElvUIPlugin-1.0"):RegisterPlugin(addon, ns.InsertOptions)
     self:SecureHook(UF, "Configure_Portrait", "Attach")

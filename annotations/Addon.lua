@@ -7,7 +7,12 @@
 ---@class ElvUIGlobal
 ---@field [1] ElvUIEngine
 ---@field [4] table<string, AddonSettings>
----@field [5] table<string, {dev: AddonDevData}>
+---@field [5] table<string, AddonGlobal>
+
+---The plugin's part of ElvUI's global data, shared by all characters.
+---@class AddonGlobal
+---@field schools LibOldSchoolSaved LibOldSchool-1.0's colours
+---@field dev? AddonDevData development screenshots (Dev.lua), repository copies only
 
 ---@type ElvUIGlobal
 ElvUI = nil
@@ -18,7 +23,7 @@ AceGUIWidgetLSMlists = nil
 
 ---@class ElvUIEngine
 ---@field db table<string, AddonSettings> the profile
----@field global table<string, {dev: AddonDevData}>
+---@field global table<string, AddonGlobal>
 ---@field oUF {objects: AddonFrame[]} ElvUI's oUF, with every frame it spawned
 ---@field LSM {Fetch: fun(self: table, kind: "font", name: string): string}
 ---@field TexCoords number[] how ElvUI crops its icons
@@ -49,7 +54,7 @@ AceGUIWidgetLSMlists = nil
 ---@field unitOrder string[]
 ---@field holders table<table, AddonHolder> the parts on each frame, by frame
 ---@field holderList AddonHolder[]
----@field schoolColors table<number, number[]>
+---@field schools LibOldSchoolColors the school colours, from LibOldSchool-1.0 (Core.lua)
 ---@field samples table[] test mode's events: event, flags, amount, school
 ---@field testing boolean?
 ---@field FALLBACK_SIZE number

@@ -213,6 +213,29 @@ function NewClient(opts)
     function securecallfunction(fn, ...)
         return fn(...)
     end
+    -- What LibOldSchool-1.0 asks: the client's language, the time (client.serverTime, moved on by
+    -- Advance) and the game's names of the schools.
+    function GetLocale()
+        return "enUS"
+    end
+    client.serverTime = 1800000000
+    function time()
+        return client.serverTime
+    end
+    local SCHOOL_NAMES = {
+        [1] = "Physical",
+        [2] = "Holy",
+        [4] = "Fire",
+        [8] = "Nature",
+        [16] = "Frost",
+        [32] = "Shadow",
+        [64] = "Arcane",
+    }
+    C_Spell = {
+        GetSchoolString = function(mask)
+            return SCHOOL_NAMES[mask]
+        end,
+    }
     bit = {
         band = function(a, b)
             local result, place = 0, 1

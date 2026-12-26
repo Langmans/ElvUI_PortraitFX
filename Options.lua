@@ -281,6 +281,8 @@ local function TextTab()
         icons = Toggle(22, L.ICONS, L.ICONS_DESC),
         absorbAura = Toggle(23, L.ABSORB_AURA, L.ABSORB_AURA_DESC),
         colors = ColorsBox(),
+        -- The schools of magic, from LibOldSchool-1.0: shared with other addons, or the plugin's own.
+        schoolColors = ns.schools:Options(31),
     }
     args.size.isPercent = true
     for order, key in ipairs(KINDS) do

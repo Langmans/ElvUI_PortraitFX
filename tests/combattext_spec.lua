@@ -30,7 +30,7 @@ describe("combat text", function()
 
     it("colours spell damage by its school, or in one spell colour", function()
         local client = NewClient():Combat("target", "WOUND", "", 80, 4)
-        assert.are.same(client.ns.schoolColors[4], Text(client, "target").color)
+        assert.are.same(client.ns.schools:Get(4), Text(client, "target").color)
         client:db().text.schools = false
         client:Combat("target", "WOUND", "", 80, 4)
         assert.are.same({ 1, 1, 0 }, Text(client, "target").color)

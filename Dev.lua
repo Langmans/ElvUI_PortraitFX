@@ -15,11 +15,11 @@ local lastShot = -SHOT_GAP
 ---@type string[]
 local pending = {}
 
-G[addon] = { dev = { on = false, shots = {} } }
+G[addon].dev = { on = false, shots = {} }
 
 ---@return AddonDevData
 local function Dev()
-    return E.global[addon].dev
+    return E.global[addon].dev --[[@as AddonDevData]]
 end
 
 ---The screenshot itself. C_Timer.After takes only a Lua function, not the client's Screenshot.

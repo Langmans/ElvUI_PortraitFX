@@ -20,6 +20,7 @@
 ## IconTexture: Interface\Icons\Spell_Holy_Silence
 
 Libs\LibWasThatMe-1.0\lib.xml
+Libs\LibOldSchool-1.0\lib.xml
 Locales\enUS.lua
 Core.lua
 Debug.lua

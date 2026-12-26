@@ -12,17 +12,6 @@ local PHYSICAL = Enum.Damageclass.MaskPhysical
 -- Sizes beside a normal hit, as Blizzard's portrait text has them.
 local GLANCING, SMALL, IMMUNE = 0.75, 0.75, 0.5
 
--- Spell damage per school, when coloured by school; another school or several are the spell colour.
-local D = Enum.Damageclass
-ns.schoolColors = {
-    [D.MaskHoly] = { 1, 0.9, 0.5 },
-    [D.MaskFire] = { 1, 0.5, 0 },
-    [D.MaskNature] = { 0.3, 0.85, 0.3 },
-    [D.MaskFrost] = { 0.4, 0.8, 1 },
-    [D.MaskShadow] = { 0.6, 0.4, 0.9 },
-    [D.MaskArcane] = { 1, 0.5, 1 },
-}
-
 -- Icons instead of words, if set, as the words are too wide for a portrait: the plugin's own, in
 -- ElvUI's style (Media\*.tga, built from Media\src\*.svg by tools\icons.sh), as high as the text.
 -- A partial block or absorb is the number and the icon. Resist, evade, deflect, reflect and
@@ -74,7 +63,9 @@ local function Avoided(flags, amount)
     return amount == 0
 end
 
----The colour of damage of a school; a hidden school is spell damage.
+---The colour of damage of a school: Physical the plugin's own, a school of magic by school from
+---LibOldSchool-1.0 (shared with other addons, Core.lua), when coloured by school. A hidden school, or
+---several at once, is spell damage.
 ---@param school number|AddonSecret
 ---@param text AddonTextSettings
 ---@return number r, number g, number b
@@ -82,7 +73,8 @@ local function DamageColor(school, text)
     local colors = text.colors
     if ns.IsSecret(school) then return colors.spell.r, colors.spell.g, colors.spell.b end
     if school == PHYSICAL then return colors.physical.r, colors.physical.g, colors.physical.b end
-    local own = text.schools and ns.schoolColors[school]
+    ---@type number[]?
+    local own = text.schools and ns.schools:Get(school --[[@as number]]) or nil
     if own then return own[1], own[2], own[3] end
     return colors.spell.r, colors.spell.g, colors.spell.b
 end

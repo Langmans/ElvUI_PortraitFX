@@ -7,6 +7,10 @@ externals:
   Libs/LibWasThatMe-1.0:
     url: https://github.com/Langmans/LibWasThatMe-1.0.git
     tag: 3
+  # The spell school colours, shared with the other addons that have it; our own library; the tag is its MINOR.
+  Libs/LibOldSchool-1.0:
+    url: https://github.com/Langmans/LibOldSchool-1.0.git
+    tag: 1
 
 ignore:
   - annotations

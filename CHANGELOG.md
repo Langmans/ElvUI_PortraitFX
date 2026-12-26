@@ -14,3 +14,4 @@ First version, for WoW: Forever.
 - The text above the icon; strata and level can be set.
 - Lines for OAP Debug and _DebugLog.
 - Only my hits on the target, focus and party frames, with LibWasThatMe-1.0.
+- The school colours from LibOldSchool-1.0: one set for every addon that has it, or the plugin's own.

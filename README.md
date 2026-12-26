@@ -41,7 +41,9 @@ ElvUI's options (`/ec`) → Plugins → **Portrait FX**:
   shown, small icons instead of words for a block, absorb, dodge, parry, miss and immunity (a
   partial block or absorb is the number and the icon), the absorbing buff's icon beside an absorb,
   which kinds of event, short numbers (in ElvUI's number style), colour by school, the
-  colours.
+  colours. The colours of the schools of magic come from
+  [LibOldSchool-1.0](https://github.com/Langmans/LibOldSchool-1.0): changed here, they change in
+  every addon that has it, unless you tick **Only for this addon**.
 - **Crowd control:** countdown numbers, interrupts, defensives.
 
 ![The options of Portrait FX: Combat text; Crowd control icon; Anchor to; Position; X offset; Y offset; Strata; Level; Send to OAP Debug; Test mode; Font; Size; and more](docs/options.svg)
@@ -126,6 +128,14 @@ With OAP Debug (`/oapd`) or _DebugLog installed the plugin sends lines there; Fr
 sets how much. Normal: each frame it takes on, an aura container it could not make
 (with the game's error), each loss of control shown. Detailed adds every combat event on a frame
 (event, flags, unit, amount or "hidden") and why one showed nothing. Metrics counts both.
+
+### School colours
+
+The colours of the schools of magic come from LibOldSchool-1.0 (`.pkgmeta`, `tag: 1`), asked for
+with every hit (`Get`, which gives `nil` for a hidden school or several at once: those are spell
+damage). Its saved data is in ElvUI's global data (`E.global.<addon>.schools`), shared by all
+characters as the library needs; `magic = true` leaves Physical to the plugin's own colour setting.
+Its options group is on the Combat text tab.
 
 ### Icons
 
