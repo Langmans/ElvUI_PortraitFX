@@ -196,7 +196,11 @@ local function UnitPage(key, order)
                     ns.db().units[key][info[#info]] = value
                     ns.ApplyAll()
                 end,
-                args = { text = Toggle(1, L.SHOW_TEXT), cc = Toggle(2, L.SHOW_CC) },
+                args = {
+                    text = Toggle(1, L.SHOW_TEXT),
+                    cc = Toggle(2, L.SHOW_CC),
+                    onlyMine = ns.mineKinds[key] and Toggle(3, L.ONLY_MINE, L.ONLY_MINE_DESC) or nil,
+                },
             },
             textPlace = PlaceBox(key, "textPlace", 2, L.TEXT_PLACE),
             ccPlace = PlaceBox(key, "ccPlace", 3, L.CC_PLACE),

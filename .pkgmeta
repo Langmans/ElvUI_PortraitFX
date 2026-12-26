@@ -1,5 +1,13 @@
 package-as: ElvUI_PortraitFX
 
+# Fetched at package time and never committed; tests/libs.lua reads this block and fetches the same
+# tags into Libs/ for the tests. LibStub comes with ElvUI, which the .toc requires.
+externals:
+  # Whether a hit was the player's own, for "Only my hits"; our own library; the tag is its MINOR.
+  Libs/LibWasThatMe-1.0:
+    url: https://github.com/Langmans/LibWasThatMe-1.0.git
+    tag: 1
+
 ignore:
   - annotations
   - coverage

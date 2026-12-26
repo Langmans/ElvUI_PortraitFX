@@ -34,6 +34,8 @@ for _, key in ipairs(ns.unitOrder) do
         cc = true,
         textPlace = { anchor = "auto", point = "CENTER", x = 0, y = 0 },
         ccPlace = { anchor = "auto", point = "CENTER", x = 0, y = 0 },
+        -- Only the player's own hits (Mine.lua); offered on the target, focus and party frames.
+        onlyMine = false,
     }
 end
 
@@ -150,6 +152,7 @@ end
 
 function M:Initialize()
     ns.ConnectDebug()
+    ns.ApplyMine()
     LibStub("LibElvUIPlugin-1.0"):RegisterPlugin(addon, ns.InsertOptions)
     self:SecureHook(UF, "Configure_Portrait", "Attach")
     for _, frame in ipairs(E.oUF.objects) do

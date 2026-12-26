@@ -162,6 +162,35 @@ function NewClient(opts)
             MaskShadow = 32,
             MaskArcane = 64,
         },
+        PlayerSwingType = { MainHand = 0, OffHand = 1, Ranged = 2 },
+    }
+
+    -- What LibWasThatMe-1.0 asks the game: whether the player is in a group (client.inGroup), may
+    -- attack a unit (not the party), is the unit the target, and the player's class (client.class).
+    function IsInGroup()
+        return client.inGroup or false
+    end
+    function UnitCanAttack(_, unit)
+        return not unit:match("^party")
+    end
+    function UnitIsUnit(a, b)
+        return a == b
+    end
+    function UnitClassBase()
+        return client.class or "MAGE"
+    end
+    function securecallfunction(fn, ...)
+        return fn(...)
+    end
+    bit = {
+        band = function(a, b)
+            local result, place = 0, 1
+            while a > 0 and b > 0 do
+                if a % 2 == 1 and b % 2 == 1 then result = result + place end
+                a, b, place = math.floor(a / 2), math.floor(b / 2), place * 2
+            end
+            return result
+        end,
     }
 
     -- The number formatters take hidden numbers and hand back hidden text.
@@ -279,8 +308,12 @@ function NewClient(opts)
             self.unitEvents = self.unitEvents or {}
             self.unitEvents[event] = unit
         end
+        function r:RegisterEvent(event)
+            self.frameEvents = self.frameEvents or {}
+            self.frameEvents[event] = true
+        end
         function r:UnregisterAllEvents()
-            self.unitEvents = {}
+            self.unitEvents, self.frameEvents = {}, {}
         end
         function r:SetScript(script, fn)
             self.scripts[script] = fn
@@ -439,8 +472,17 @@ function NewClient(opts)
             end,
         },
     }
-    function LibStub(lib)
-        return assert(libs[lib], "no library " .. lib)
+    -- LibStub as ElvUI ships it, enough of it: a call gets a library, NewLibrary registers one (the
+    -- embedded LibWasThatMe-1.0, loaded from Libs/ as the .toc says).
+    LibStub = setmetatable({}, {
+        __call = function(_, lib, silent)
+            return libs[lib] or assert(silent, "no library " .. lib)
+        end,
+    })
+    function LibStub:NewLibrary(major)
+        if libs[major] then return nil end
+        libs[major] = {}
+        return libs[major]
     end
 
     -- ElvUI: E with its modules, profile defaults (P) and global defaults (G), fonts, the
@@ -605,23 +647,30 @@ function NewClient(opts)
     client.loggedIn = true
 
     ---Fires an event at the module that registered it, as AceEvent does.
-    ---A unit event (its first argument the unit) also goes to each frame that registered it for
-    ---that unit, as the client delivers RegisterUnitEvent's events.
+    ---An event also goes to each frame that registered it: for every unit, or (RegisterUnitEvent)
+    ---for the unit that is its first argument.
     function client:Fire(event, ...)
         local entry = self.events[event]
         if entry then entry.module[entry.handler](entry.module, event, ...) end
         local unit = ...
         for _, region in ipairs(self.regions) do
-            local events = region.unitEvents
-            if events and events[event] == unit and region.scripts.OnEvent then
-                region.scripts.OnEvent(region, event, ...)
-            end
+            local units, events = region.unitEvents, region.frameEvents
+            local heard = units and units[event] == unit or events and events[event]
+            if heard and region.scripts.OnEvent then region.scripts.OnEvent(region, event, ...) end
         end
         return self
     end
     ---A UNIT_COMBAT event: what happened to a unit.
     function client:Combat(unit, event, flags, amount, school)
         return self:Fire("UNIT_COMBAT", unit, event, flags or "", amount or 0, school or 1)
+    end
+    ---The player swings a weapon (PLAYER_SWING: the swing's duration, and the hand).
+    function client:Swing()
+        return self:Fire("PLAYER_SWING", 2.4, Enum.PlayerSwingType.MainHand)
+    end
+    ---The player casts a spell.
+    function client:Cast()
+        return self:Fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-1", 635)
     end
     ---Time passes: due timers and tickers run, then every shown region's OnUpdate.
     ---@param seconds number

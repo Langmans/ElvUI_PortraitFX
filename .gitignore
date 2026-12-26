@@ -10,3 +10,8 @@ tasks/
 .luarocks/
 coverage/
 .release/
+
+# The libraries from the .pkgmeta externals: the packager fetches them for a release, tests/libs.lua
+# for the tests, into .cache/ first.
+Libs/
+.cache/

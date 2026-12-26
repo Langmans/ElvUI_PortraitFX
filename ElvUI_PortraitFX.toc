@@ -19,12 +19,14 @@
 ## X-License: MIT
 ## IconTexture: Interface\Icons\Spell_Holy_Silence
 
+Libs\LibWasThatMe-1.0\lib.xml
 Locales\enUS.lua
 Core.lua
 Debug.lua
 Data\Absorbs.lua
 Spot.lua
 CombatText.lua
+Mine.lua
 CrowdControl.lua
 Holder.lua
 Test.lua

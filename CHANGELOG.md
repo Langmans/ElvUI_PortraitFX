@@ -13,3 +13,4 @@ First version, for WoW: Forever.
 - Loss of control on every frame, not only the player.
 - The text above the icon; strata and level can be set.
 - Lines for OAP Debug and _DebugLog.
+- Only my hits on the target, focus and party frames, with LibWasThatMe-1.0.

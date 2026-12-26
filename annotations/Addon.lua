@@ -56,6 +56,10 @@ AceGUIWidgetLSMlists = nil
 ---@field marks table<string, string> the plugin's icons as texture escapes, by flag or event
 ---@field absorbSpells table<number, boolean> the absorb spells (Data/Absorbs.lua), by spell ID
 ---@field BuildAbsorb fun(holder: AddonHolder)
+---@field mineKinds table<string, boolean> the kinds of frame that offer "Only my hits"
+---@field OnlyMine fun(holder: AddonHolder): boolean
+---@field HearMine fun(holder: AddonHolder, unit: string, event: string|AddonSecret, flags: string|AddonSecret, amount: number|AddonSecret, school: number|AddonSecret)
+---@field ApplyMine fun()
 ---@field TEST_INTERVAL number
 ---@field PREVIEW_DURATION number
 ---@field db fun(): AddonSettings
@@ -102,6 +106,7 @@ AceGUIWidgetLSMlists = nil
 ---@field cc boolean
 ---@field textPlace AddonPlace
 ---@field ccPlace AddonPlace
+---@field onlyMine boolean only the player's own hits (Mine.lua); offered on the target, focus and party frames
 
 ---@class AddonColor
 ---@field r number

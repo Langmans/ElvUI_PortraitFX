@@ -51,7 +51,11 @@ local function OnEvent(holder, event, unit, what, flags, amount, school)
     if ns.Logging("debug") then
         ns.Log("debug", "combat: {1} {2} on {3}, amount {4}", ns.Shown(what), ns.Shown(flags), unit, ns.Shown(amount))
     end
-    ns.ShowText(holder, what, flags, amount, school)
+    if ns.OnlyMine(holder) then
+        ns.HearMine(holder, unit, what, flags, amount, school)
+    else
+        ns.ShowText(holder, what, flags, amount, school)
+    end
 end
 
 ---Registers the unit events for the frame's unit, again when it shows another; none while it has
@@ -127,4 +131,5 @@ function ns.ApplyAll()
         ns.Layout(holder)
         ns.ApplyCC(holder)
     end
+    ns.ApplyMine()
 end

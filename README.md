@@ -22,6 +22,10 @@ Blizzard's own frames can show crowd control there; ElvUI's frames do neither. T
 - **Portrait styles:** with the portrait beside the bars both sit on the portrait. With the
   portrait as an overlay on the health bar, or without a portrait, the text sits in the middle of
   the health bar and the icon at the health bar's portrait end.
+- **Only my hits** on the target, focus and party frames, if you like: the text shows only what you
+  did, judged from your swings and casts by
+  [LibWasThatMe-1.0](https://github.com/Langmans/LibWasThatMe-1.0). Alone, everything is yours; in
+  a group, missiles, damage over time and your pet's hits can't be told apart and stay out.
 - **Test mode** shows sample text and a sample icon on every frame.
 
 ## Settings
@@ -29,7 +33,7 @@ Blizzard's own frames can show crowd control there; ElvUI's frames do neither. T
 ElvUI's options (`/ec`) → Plugins → **Portrait FX**:
 
 - **Frames:** a page per kind of frame (player, target, focus, pet, party): combat text and the
-  icon on or off, and where each sits: anchored to the portrait, the health or power bar or the
+  icon on or off, only my hits (target, focus, party; off at first), and where each sits: anchored to the portrait, the health or power bar or the
   whole frame, or automatic; a point on it and an X/Y offset. Below them the strata and level of
   both (the text is always above the icon) and how much goes to OAP Debug and _DebugLog.
 - **Combat text:** font, size (as a part of the portrait's height), outline, critical size, time
@@ -56,6 +60,7 @@ ElvUI's options (`/ec`) → Plugins → **Portrait FX**:
 | `Debug.lua` | The bridge to OAP Debug and _DebugLog |
 | `Spot.lua` | Where on a frame the text and the icon go, per portrait style |
 | `CombatText.lua` | UNIT_COMBAT to text: words, sizes, colours, the fade |
+| `Mine.lua` | Only my hits: asks LibWasThatMe-1.0 whose a hit was |
 | `CrowdControl.lua` | The aura container's slot, the player's loss of control |
 | `Holder.lua` | The plugin's parts on each frame: made once, laid out and stacked on each Configure_Portrait, its unit events |
 | `Test.lua` | Test mode |
@@ -73,6 +78,13 @@ control, test mode's sample icon, the text.
 
 Each frame registers `UNIT_COMBAT` and the loss of control events for its own unit
 (`RegisterUnitEvent`, as Blizzard's unit frames do), again when a party frame shows another unit.
+
+With "Only my hits" on, a frame's every `UNIT_COMBAT` goes to LibWasThatMe-1.0's `Hear`, also
+what is then left out, as the library learns a swing's delay from the hits. What was yours shows
+through its callback, which can come up to 0.03 seconds after the hit when the cast comes just
+after it. The library listens to `PLAYER_SWING` and the player's casts only while some frame has it
+on. It is embedded through `.pkgmeta` (`tag: 1`); `tests/libs.lua` fetches the same tag into
+`Libs/` for the tests, which load it for real.
 
 ElvUI's own flags say where the portrait is: `USE_PORTRAIT` and `USE_PORTRAIT_OVERLAY`. Beside the
 bars the spot is the portrait's backdrop, which keeps its size whatever the portrait style. As an

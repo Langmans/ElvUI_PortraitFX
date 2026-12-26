@@ -20,6 +20,8 @@ L.party = "Party"
 L.SHOW = "Show"
 L.SHOW_TEXT = "Combat text"
 L.SHOW_CC = "Crowd control icon"
+L.ONLY_MINE = "Only my hits"
+L.ONLY_MINE_DESC = "Combat text only for what you did: your hits, misses and heals. The game does not say whose a hit is, so it goes by your swings and casts. Alone, everything counts as yours. In a group, missiles, damage over time and your pet's hits cannot be told apart from others' and are left out."
 L.TEXT_PLACE = "Combat text position"
 L.CC_PLACE = "Icon position"
 
