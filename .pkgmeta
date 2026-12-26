@@ -6,7 +6,7 @@ externals:
   # Whether a hit was the player's own, for "Only my hits"; our own library; the tag is its MINOR.
   Libs/LibWasThatMe-1.0:
     url: https://github.com/Langmans/LibWasThatMe-1.0.git
-    tag: 1
+    tag: 2
 
 ignore:
   - annotations

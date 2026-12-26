@@ -1,7 +1,8 @@
 -- Only my hits (Mine.lua): on the target, focus and party frames the text can show only what was the
 -- player's own. The game names every hit on a unit, not whose; LibWasThatMe-1.0 (embedded, loaded for
--- real here) tells by the player's swings and casts. Every hit on such a frame goes to it, also those
--- not shown, as it learns from them; what was the player's shows through its callback, also when that
+-- real here) tells by the player's swings and casts, and in a group by the combat log's lines while
+-- its filter lets only the player through. Every hit on such a frame goes to it, also those not
+-- shown, as it learns from them; what was the player's shows through its callback, also when that
 -- comes a moment later.
 
 ---The text on a unit's frame.
@@ -59,6 +60,31 @@ describe("only my hits", function()
         assert.is_false(Text(client, "target"):IsShown())
         client:Advance(0.02):Cast()
         assert.are.equal("300", Text(client, "target"):GetText())
+    end)
+
+    it("shows a spell that flies or damage over time by its line in the combat log, before or after it", function()
+        local client = Grouped()
+        client:Fight()
+        assert.is_true(client.linesOn, "asked for, as the filter lets only you through")
+        client:Line():Combat("target", "WOUND", "", 210, 4)
+        assert.are.equal("210", Text(client, "target"):GetText())
+        client:Advance(3)
+        client:Combat("target", "WOUND", "", 35, 32)
+        assert.is_false(Text(client, "target"):IsShown())
+        client:Advance(0.02):Line()
+        assert.are.equal("35", Text(client, "target"):GetText(), "the line just after it")
+    end)
+
+    it("leaves out such a hit when the combat log's filter lets others through", function()
+        local client = NewClient()
+        Blizzard_CombatLog_CurrentSettings.filters[1].sourceFlags[0x548] = true -- hostile units too
+        client.inGroup = true
+        client:db().units.target.onlyMine = true
+        client.ns.ApplyAll()
+        client:Fight()
+        assert.is_false(client.linesOn)
+        client:Line():Combat("target", "WOUND", "", 210, 4)
+        assert.is_false(Text(client, "target"):IsShown())
     end)
 
     it("shows a hit that lands when your swing's should", function()

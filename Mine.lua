@@ -1,9 +1,9 @@
 -- Only my hits: on the target, focus and party frames the text can show only what was the player's
 -- own. UNIT_COMBAT names every hit on a unit, not whose; LibWasThatMe-1.0 (Libs\) tells by the
--- player's swings and casts. Every hit on such a frame goes to it, also those it then leaves out, as
--- it learns from them; what was the player's shows through its callback, which may come a moment
--- after the hit when the cast comes just after it. In a group missiles, damage over time and pets
--- come out as "can't tell", so they stay out.
+-- player's swings and casts, and in a group by the combat log's lines while its filter lets only the
+-- player through ("My actions"). Every hit on such a frame goes to it, also those it then leaves
+-- out, as it learns from them; what was the player's shows through its callback, which may come a
+-- moment after the hit, with the cast or the line just after it. What it can't tell stays out.
 
 local _, ns = ... ---@type string, AddonNamespace
 

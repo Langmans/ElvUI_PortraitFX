@@ -24,8 +24,9 @@ Blizzard's own frames can show crowd control there; ElvUI's frames do neither. T
   the health bar and the icon at the health bar's portrait end.
 - **Only my hits** on the target, focus and party frames, if you like: the text shows only what you
   did, judged from your swings and casts by
-  [LibWasThatMe-1.0](https://github.com/Langmans/LibWasThatMe-1.0). Alone, everything is yours; in
-  a group, missiles, damage over time and your pet's hits can't be told apart and stay out.
+  [LibWasThatMe-1.0](https://github.com/Langmans/LibWasThatMe-1.0). Alone, everything is yours. In
+  a group spells that fly and damage over time count too, by the combat log, when its filter is "My
+  actions"; with another filter they can't be told apart and stay out.
 - **Test mode** shows sample text and a sample icon on every frame.
 
 ## Settings
@@ -81,10 +82,12 @@ Each frame registers `UNIT_COMBAT` and the loss of control events for its own un
 
 With "Only my hits" on, a frame's every `UNIT_COMBAT` goes to LibWasThatMe-1.0's `Hear`, also
 what is then left out, as the library learns a swing's delay from the hits. What was yours shows
-through its callback, which can come up to 0.03 seconds after the hit when the cast comes just
-after it. The library listens to `PLAYER_SWING` and the player's casts only while some frame has it
-on. It is embedded through `.pkgmeta` (`tag: 1`); `tests/libs.lua` fetches the same tag into
-`Libs/` for the tests, which load it for real.
+through its callback, which can come up to 0.03 seconds after the hit when the cast, or in a group
+the combat log's line (`COMBAT_LOG_MESSAGE`), comes just after it. The library listens to
+`PLAYER_SWING`, the player's casts and those lines only while some frame has it on; it asks the game
+for the lines only while the combat log's filter lets nobody else through. It is embedded through
+`.pkgmeta` (`tag: 2`); `tests/libs.lua` fetches the same tag into `Libs/` for the tests, which load
+it for real.
 
 ElvUI's own flags say where the portrait is: `USE_PORTRAIT` and `USE_PORTRAIT_OVERLAY`. Beside the
 bars the spot is the portrait's backdrop, which keeps its size whatever the portrait style. As an

@@ -163,6 +163,32 @@ function NewClient(opts)
             MaskArcane = 64,
         },
         PlayerSwingType = { MainHand = 0, OffHand = 1, Ranged = 2 },
+        CombatLogMessageOrder = { Newest = 0, Oldest = 1 },
+    }
+
+    -- The combat log as LibWasThatMe-1.0 reads it in a group: the player's filter is the game's own
+    -- "My actions" (only what the player and their pet do), its lines come while it asks for them
+    -- (client.linesOn) or its chat window is up (client.logShown).
+    COMBATLOG_FILTER_MINE, COMBATLOG_FILTER_MY_PET = 0x511, 0x1111
+    Blizzard_CombatLog_CurrentSettings = {
+        filters = {
+            { sourceFlags = { [COMBATLOG_FILTER_MINE] = true } },
+            { destFlags = { [COMBATLOG_FILTER_MINE] = false, [COMBATLOG_FILTER_MY_PET] = false } },
+        },
+    }
+    COMBATLOG = {
+        IsShown = function()
+            return client.logShown or false
+        end,
+    }
+    client.linesOn = false
+    C_CombatLog = {
+        AreFilteredEventsEnabled = function()
+            return client.linesOn
+        end,
+        SetFilteredEventsEnabled = function(on)
+            client.linesOn = on
+        end,
     }
 
     -- What LibWasThatMe-1.0 asks the game: whether the player is in a group (client.inGroup), may
@@ -671,6 +697,16 @@ function NewClient(opts)
     ---The player casts a spell.
     function client:Cast()
         return self:Fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-1", 635)
+    end
+    ---Combat starts.
+    function client:Fight()
+        return self:Fire("PLAYER_REGEN_DISABLED")
+    end
+    ---A line in the combat log, as the game sends it while the lines are asked for (COMBAT_LOG_MESSAGE:
+    ---the text, hidden, its colour and its order).
+    function client:Line()
+        if not self.linesOn then return self end
+        return self:Fire("COMBAT_LOG_MESSAGE", SECRET, 1, 1, 1, Enum.CombatLogMessageOrder.Newest)
     end
     ---Time passes: due timers and tickers run, then every shown region's OnUpdate.
     ---@param seconds number
